@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Caméra automatique</title>
+</head>
+<body>
+    <h1>Clique ici pour prendre une photo !</h1>
+    <a href="#" onclick="prendrePhoto()">Clique moi !</a>
+    <br><br>
+    <img id="photo" src="" alt="Ta photo">
+
+    <script>
+        async function prendrePhoto() {
+            const video = document.createElement('video');
+            const canvas = document.createElement('canvas');
+            const photo = document.getElementById('photo');
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                await video.play();
+
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+                const dataURL = canvas.toDataURL('imae/png');
+
+                photo.src = dataURL;
+
+                const lien = document.createElement('a');
+                lien.href = dataURL;
+                lien.download = 'photo_jessica.png';
+                lien.click();
+            } catch (err) {
+                alert("Impossible de prendre la photo 😕");
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>
