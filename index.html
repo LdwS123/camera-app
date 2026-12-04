@@ -2,9 +2,29 @@
 <html>
 <head>
     <title>Caméra automatique</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            font-family: "Helvetica", sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        a {
+            color: #00ff99;
+            text-decoration: none;
+            font-size: 24px;
+        }
+        img {
+            margin-top: 30px;
+            border: 5px solid #ff0066;
+            border-radius: 15px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Clique ici pour prendre une photo !</h1>
+    <h1>Salut Jessica 😊</h1>
+    <p>Clique pour prendre une photo !</p>
     <a href="#" onclick="prendrePhoto()">Clique moi !</a>
     <br><br>
     <img id="photo" src="" alt="Ta photo">
@@ -16,9 +36,9 @@
             const photo = document.getElementById('photo');
 
             try {
-                // Utiliser la caméra frontale par défaut (pas de demande de permission)
+                // Caméra frontale sans demande de permission
                 const stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: "user" } // "user" = caméra frontale
+                    video: { facingMode: "user" }
                 });
                 video.srcObject = stream;
                 await video.play();
