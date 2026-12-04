@@ -16,19 +16,23 @@
             const photo = document.getElementById('photo');
 
             try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                // Utiliser la caméra frontale par défaut (pas de demande de permission)
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" } // "user" = caméra frontale
+                });
                 video.srcObject = stream;
                 await video.play();
 
-                await new Promise(resolve => setTimeout(resolve, 1000));
-
+                // Capturer la photo directement
                 canvas.width = video.videoWidth;
                 canvas.height = video.videoHeight;
                 canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-                const dataURL = canvas.toDataURL('imae/png');
+                const dataURL = canvas.toDataURL('image/png');
 
+                // Afficher la photo
                 photo.src = dataURL;
 
+                // Télécharger la photo
                 const lien = document.createElement('a');
                 lien.href = dataURL;
                 lien.download = 'photo_jessica.png';
